@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduSmart Desktop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="m-0 p-0 overflow-hidden font-sans">
+
+  <!-- Wrapper -->
+  <div class="w-full h-screen overflow-hidden relative">
+    
+    <!-- Slider -->
+    <div id="slider" class="flex w-[300vw] h-full transition-transform duration-1000 ease-in-out">
+
+      <!-- ========================= -->
+      <!-- SLIDE 1 : SPLASH SCREEN -->
+      <!-- ========================= -->
+      <section class="w-screen h-screen flex-shrink-0 bg-[linear-gradient(to_bottom,_#e5e5e5_0%,_#9cbdf7_35%,_#3b82f6_65%,_#9ee7d7_100%)] flex items-center justify-center relative">
+        
+        <div id="logoBtn" class="flex items-center gap-6 cursor-pointer hover:scale-105 transition duration-300">
+          <i class="fa-solid fa-graduation-cap text-black text-8xl md:text-9xl drop-shadow-lg"></i>
+          <h1 class="text-white text-6xl md:text-8xl font-serif tracking-wide drop-shadow-[4px_4px_5px_rgba(0,0,0,0.35)]">
+            EDUSMART.
+          </h1>
+        </div>
+
+        <!-- Next Button -->
+        <button id="skipBtn" class="absolute bottom-10 right-10 bg-white/30 backdrop-blur-md text-black px-6 py-3 rounded-xl font-bold shadow-lg hover:bg-white/50 transition">
+          Next →
+        </button>
+      </section>
+
+      <!-- ========================= -->
+      <!-- SLIDE 2 : LOGIN PAGE -->
+      <!-- ========================= -->
+      <section class="w-screen h-screen flex-shrink-0 bg-[linear-gradient(to_right,_#7ea6f0_0%,_#8fb2f2_40%,_#dcdcdc_100%)] flex items-center justify-center relative px-8">
+
+        <!-- Back -->
+        <button id="backBtnLogin" class="absolute top-8 left-10 text-black text-3xl hover:scale-110 transition">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <!-- Login Layout -->
+        <div class="w-full max-w-6xl grid md:grid-cols-2 items-center gap-10">
+          
+          <!-- Left Text -->
+          <div class="text-black">
+            <h1 class="text-6xl md:text-7xl font-extrabold leading-tight drop-shadow-[3px_3px_0_rgba(0,0,0,0.2)]">
+              Welcome to <br> EduSmart
+            </h1>
+            <p class="mt-6 text-lg md:text-xl font-medium text-gray-800 max-w-lg">
+              Platform pembelajaran modern untuk siswa, guru, dan pengguna umum.
+              Belajar jadi lebih mudah, cepat, dan menyenangkan.
+            </p>
+          </div>
+
+          <!-- Login Card -->
+          <div class="bg-white/30 backdrop-blur-lg rounded-3xl shadow-2xl p-10 md:p-12 w-full max-w-xl mx-auto">
+            <h2 class="text-5xl font-extrabold text-center text-black drop-shadow-[2px_2px_0_rgba(0,0,0,0.15)]">
+              Login
+            </h2>
+            <p class="text-center mt-2 text-black font-semibold">Welcome Back !</p>
+
+            <div class="mt-10 space-y-6">
+
+              <!-- Username -->
+              <div class="relative">
+                <input
+                  id="username"
+                  type="text"
+                  placeholder="Username"
+                  class="w-full bg-[#eeeeee] rounded-2xl px-5 py-4 pr-12 text-gray-700 font-semibold shadow-[3px_5px_8px_rgba(0,0,0,0.15)] outline-none"
+                />
+                <button id="clearUsername" class="absolute right-5 top-1/2 -translate-y-1/2 text-black text-2xl">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+
+              <!-- Password -->
+              <div>
+                <div class="relative">
+                  <input
+                    id="password"
+                    type="password"
+                    placeholder="Password"
+                    class="w-full bg-[#eeeeee] rounded-2xl px-5 py-4 pr-12 text-gray-700 font-semibold shadow-[3px_5px_8px_rgba(0,0,0,0.15)] outline-none"
+                  />
+                  <button
+                    id="togglePassword"
+                    class="absolute right-5 top-1/2 -translate-y-1/2 text-black text-xl"
+                  >
+                    <i id="eyeIcon" class="fa-regular fa-eye-slash"></i>
+                  </button>
+                </div>
+
+                <p class="mt-2 ml-2 text-black text-sm font-semibold cursor-pointer hover:underline">
+                  Lupa Password?
+                </p>
+              </div>
+
+              <!-- Login Button -->
+              <button class="w-full mt-4 bg-[#74a1ef] hover:bg-[#5d8ee7] text-white font-extrabold text-2xl py-4 rounded-2xl shadow-[3px_6px_8px_rgba(0,0,0,0.2)] transition">
+                Login
+              </button>
+
+              <!-- Divider -->
+              <div class="flex items-center w-full pt-4">
+                <div class="flex-1 h-[2px] bg-gray-500"></div>
+                <span class="px-4 text-black font-extrabold text-lg">Or login with</span>
+                <div class="flex-1 h-[2px] bg-gray-500"></div>
+              </div>
+
+              <!-- Guest Button -->
+              <button class="w-full mt-4 bg-[#74a1ef] hover:bg-[#5d8ee7] text-white font-extrabold text-2xl py-4 rounded-2xl shadow-[3px_6px_8px_rgba(0,0,0,0.2)] transition flex items-center justify-center gap-3">
+                <i class="fa-solid fa-user"></i>
+                GUEST
+              </button>
+
+              <!-- Register Link -->
+              <p class="text-center pt-4 text-black font-semibold">
+                Belum punya akun?
+                <button id="goRegister" class="font-extrabold hover:underline">Daftar di sini</button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- SLIDE 3 : REGISTER PAGE -->
+      <!-- ========================= -->
+      <section class="w-screen h-screen flex-shrink-0 bg-[linear-gradient(to_right,_#9db7ea_0%,_#aec2eb_40%,_#dcdcdc_100%)] flex items-center justify-center relative px-8">
+
+        <!-- Back -->
+        <button id="backBtnRegister" class="absolute top-8 left-10 text-black text-3xl hover:scale-110 transition">
+          <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div class="w-full max-w-6xl grid md:grid-cols-2 items-center gap-10">
+
+          <!-- Left Text -->
+          <div class="text-black">
+            <h1 class="text-6xl md:text-7xl font-extrabold leading-tight drop-shadow-[3px_3px_0_rgba(0,0,0,0.2)]">
+              Daftar ke <br> EduSmart
+            </h1>
+            <p class="mt-6 text-lg md:text-xl font-medium text-gray-800 max-w-lg">
+              Buat akun baru untuk mengakses materi pembelajaran, latihan soal,
+              dan fitur belajar interaktif di EduSmart.
+            </p>
+          </div>
+
+          <!-- Register Card -->
+          <div class="bg-white/30 backdrop-blur-lg rounded-3xl shadow-2xl p-10 md:p-12 w-full max-w-xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-center text-black drop-shadow-[2px_2px_0_rgba(0,0,0,0.15)]">
+              Daftar dulu ya !
+            </h2>
+
+            <div class="mt-10 space-y-5">
+
+              <!-- Username -->
+              <div class="relative">
+                <input
+                  id="regUsername"
+                  type="text"
+                  placeholder="Username"
+                  class="w-full bg-[#eeeeee] rounded-2xl px-5 py-4 pr-12 text-gray-700 font-semibold shadow-[3px_5px_8px_rgba(0,0,0,0.15)] outline-none"
+                />
+                <button id="clearRegUsername" class="absolute right-5 top-1/2 -translate-y-1/2 text-black text-2xl">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+
+              <!-- Email -->
+              <div class="relative">
+                <input
+                  id="regEmail"
+                  type="email"
+                  placeholder="Email"
+                  class="w-full bg-[#eeeeee] rounded-2xl px-5 py-4 pr-12 text-gray-700 font-semibold shadow-[3px_5px_8px_rgba(0,0,0,0.15)] outline-none"
+                />
+                <button id="toggleEmailIcon" class="absolute right-5 top-1/2 -translate-y-1/2 text-black text-lg">
+                  <i class="fa-regular fa-eye-slash"></i>
+                </button>
+              </div>
+
+              <!-- Password -->
+              <div class="relative">
+                <input
+                  id="regPassword"
+                  type="password"
+                  placeholder="Password"
+                  class="w-full bg-[#eeeeee] rounded-2xl px-5 py-4 pr-12 text-gray-700 font-semibold shadow-[3px_5px_8px_rgba(0,0,0,0.15)] outline-none"
+                />
+                <button id="toggleRegPassword" class="absolute right-5 top-1/2 -translate-y-1/2 text-black text-lg">
+                  <i id="regEyeIcon" class="fa-regular fa-eye-slash"></i>
+                </button>
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="relative">
+                <input
+                  id="confirmPassword"
+                  type="password"
+                  placeholder="Confirm Password"
+                  class="w-full bg-[#eeeeee] rounded-2xl px-5 py-4 pr-12 text-gray-700 font-semibold shadow-[3px_5px_8px_rgba(0,0,0,0.15)] outline-none"
+                />
+                <button id="toggleConfirmPassword" class="absolute right-5 top-1/2 -translate-y-1/2 text-black text-lg">
+                  <i id="confirmEyeIcon" class="fa-solid fa-lock"></i>
+                </button>
+              </div>
+
+              <!-- Register Button -->
+              <button class="w-full mt-8 bg-[#74a1ef] hover:bg-[#5d8ee7] text-white font-extrabold text-2xl py-4 rounded-2xl shadow-[3px_6px_8px_rgba(0,0,0,0.2)] transition">
+                Masuk
+              </button>
+
+              <!-- Login Link -->
+              <p class="text-center pt-6 text-black font-semibold">
+                Sudah punya akun?
+                <button id="goLoginFromRegister" class="font-extrabold hover:underline">Masuk di sini</button>
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const slider = document.getElementById("slider");
+
+    // slide buttons
+    const logoBtn = document.getElementById("logoBtn");
+    const skipBtn = document.getElementById("skipBtn");
+    const backBtnLogin = document.getElementById("backBtnLogin");
+    const backBtnRegister = document.getElementById("backBtnRegister");
+    const goRegister = document.getElementById("goRegister");
+    const goLoginFromRegister = document.getElementById("goLoginFromRegister");
+
+    function goToSplash() {
+      slider.style.transform = "translateX(0)";
+    }
+
+    function goToLogin() {
+      slider.style.transform = "translateX(-100vw)";
+    }
+
+    function goToRegister() {
+      slider.style.transform = "translateX(-200vw)";
+    }
+
+    logoBtn.addEventListener("click", goToLogin);
+    skipBtn.addEventListener("click", goToLogin);
+    backBtnLogin.addEventListener("click", goToSplash);
+    backBtnRegister.addEventListener("click", goToLogin);
+    goRegister.addEventListener("click", goToRegister);
+    goLoginFromRegister.addEventListener("click", goToLogin);
+
+    // auto slide splash -> login
+    setTimeout(() => {
+      goToLogin();
+    }, 2000);
+
+    // clear username login
+    const username = document.getElementById("username");
+    const clearUsername = document.getElementById("clearUsername");
+    clearUsername.addEventListener("click", () => {
+      username.value = "";
+    });
+
+    // toggle password login
+    const togglePassword = document.getElementById("togglePassword");
+    const password = document.getElementById("password");
+    const eyeIcon = document.getElementById("eyeIcon");
+
+    togglePassword.addEventListener("click", () => {
+      const isPassword = password.type === "password";
+      password.type = isPassword ? "text" : "password";
+      eyeIcon.classList.toggle("fa-eye");
+      eyeIcon.classList.toggle("fa-eye-slash");
+    });
+
+    // register clear username
+    const regUsername = document.getElementById("regUsername");
+    const clearRegUsername = document.getElementById("clearRegUsername");
+    clearRegUsername.addEventListener("click", () => {
+      regUsername.value = "";
+    });
+
+    // toggle register password
+    const toggleRegPassword = document.getElementById("toggleRegPassword");
+    const regPassword = document.getElementById("regPassword");
+    const regEyeIcon = document.getElementById("regEyeIcon");
+
+    toggleRegPassword.addEventListener("click", () => {
+      const isPassword = regPassword.type === "password";
+      regPassword.type = isPassword ? "text" : "password";
+      regEyeIcon.classList.toggle("fa-eye");
+      regEyeIcon.classList.toggle("fa-eye-slash");
+    });
+
+    // toggle confirm password
+    const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const confirmEyeIcon = document.getElementById("confirmEyeIcon");
+
+    toggleConfirmPassword.addEventListener("click", () => {
+      const isPassword = confirmPassword.type === "password";
+      confirmPassword.type = isPassword ? "text" : "password";
+
+      if (confirmPassword.type === "text") {
+        confirmEyeIcon.classList.remove("fa-lock");
+        confirmEyeIcon.classList.add("fa-eye");
+      } else {
+        confirmEyeIcon.classList.remove("fa-eye");
+        confirmEyeIcon.classList.add("fa-lock");
+      }
+    });
+  </script>
+
+</body>
+</html>
